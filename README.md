@@ -1,93 +1,10 @@
-# Email Validation API — Bulk Verification | NumberChecker
+# Email Validation | NumberChecker
 
-The **Email Validation API** accepts a text file of email addresses, creates an asynchronous bulk task, and exports a result file. This repository contains a runnable integration in seven languages.
+> [!IMPORTANT]
+> **Historical examples**
+>
+> Historical examples for Email Validation. The current NumberChecker API reference does not list this integration.
 
-- **Product page:** https://numberchecker.ai/products/email-validation
-- **API documentation:** https://docs.numberchecker.ai/email-deliverability-checker/
-- **API base URL:** `https://api.numberchecker.ai`
-- **Authentication:** `X-API-Key`
-- **Get an API key:** https://platform.numberchecker.ai?utm_source=github&utm_medium=referral&utm_campaign=numberchecker-ai_email-validation-api
+The [product page](https://numberchecker.ai/products/email-validation) is still available. Check API availability with NumberChecker before planning an integration.
 
-> [!NOTE]
-> This repository covers the standalone product code `email_check` only. Other product codes are outside its scope.
-
-## Product facts
-
-| API fact | Value |
-|---|---|
-| Product code | `email_check` |
-| Input | Text file, one email per line |
-| Processing mode | Asynchronous bulk task |
-| Maximum batch | 10,000,000 identifiers |
-| Export fields | `email`, `activated` |
-
-## Workflow
-
-1. Submit the input file to `POST /v1/tasks` with `task_type=email_check`.
-2. Poll `POST /v1/gettasks` with the returned `task_id`.
-3. When `status=exported`, download `result_url`.
-
-```bash
-export NUMBERCHECKER_API_KEY="YOUR_API_KEY"
-curl -X POST 'https://api.numberchecker.ai/v1/tasks' \
-  -H "X-API-Key: $NUMBERCHECKER_API_KEY" \
-  -F 'file=@examples/emails.txt' \
-  -F 'task_type=email_check'
-```
-
-Task states are `pending`, `processing`, `exported`, and `failed`. Download the result only after export and preserve the returned column names exactly. `GET /v1/balance` reads the current account balance.
-
-## Input and output
-
-Provide one email address per line using the address format expected by your workflow. The exported fields are: `email`, `activated`.
-
-## Errors and safe integration
-
-Typical responses include `400` invalid input, `401` invalid API key, `402` insufficient balance, `404` unknown task, `413` oversized upload, and `500` temporary server error. Retry transient `500` responses with capped backoff; correct the input or credentials before retrying other errors. Read keys from `NUMBERCHECKER_API_KEY` and never expose them in browser code or source control. Process only identifiers you are authorized to verify.
-
-## Runnable examples
-
-Complete submit → poll → download clients are available in the server-side examples:
-
-- [`examples/python`](examples/python)
-- [`examples/nodejs`](examples/nodejs)
-- [`examples/go`](examples/go)
-- [`examples/java`](examples/java)
-- [`examples/csharp`](examples/csharp)
-- [`examples/php`](examples/php)
-- [`examples/shell`](examples/shell)
-
-Run the server-side examples from the repository root using the exact commands listed in each language README; each command passes `examples/emails.txt`. All server-side examples read `NUMBERCHECKER_API_KEY` from the environment and fail fast if it is missing.
-
-## FAQ
-
-### Is this a realtime single-identifier API?
-
-No. It is an asynchronous bulk API for uploaded lists.
-
-### Which product does this repository support?
-
-Only `email_check`. The task type is intentionally fixed to that product code.
-
-### Where can I find current pricing?
-
-See the [NumberChecker pricing page](https://numberchecker.ai/pricing). This repository does not hard-code a price.
-
-## Official resources
-
-- **Product:** https://numberchecker.ai/products/email-validation
-- **Documentation:** https://docs.numberchecker.ai/email-deliverability-checker/
-- **Dashboard and API keys:** https://platform.numberchecker.ai
-- **Pricing:** https://numberchecker.ai/pricing
-- **OpenAPI contract:** [`openapi.yaml`](openapi.yaml)
-- **License:** [MIT](LICENSE)
-
-NumberChecker is not affiliated with the third-party service named by this product family. Use this API only for authorized processing and comply with applicable privacy laws and platform terms.
-
-*Last reviewed: 2026-10-30 · Maintained by NumberChecker.*
-
-## Upload and billing limits verified 2026-10-30
-
-- `email_check`: upload 1–10,000,000 entries; minimum billable quantity 2,000.
-
-Upload minimum and minimum billable quantity are different. A smaller accepted upload can still be billed at the stated minimum; a wholly failed task with zero processed entries is not charged a minimum. A billable quantity of 0 means no billing floor. Check current pricing before submitting.
+The examples and limits describe an earlier version of the service. Do not use these files to submit new tasks. The OpenAPI file lists no active operations.
